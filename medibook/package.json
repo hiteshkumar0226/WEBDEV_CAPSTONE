@@ -1,0 +1,19 @@
+{
+  "name": "medibook",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MediBook - Doctor appointment booking system (MERN). Root package used for Netlify builds.",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "build": "npm run install:all && npm run build --prefix client",
+    "dev:server": "npm run dev --prefix server",
+    "dev:client": "npm run dev --prefix client",
+    "seed": "npm run seed --prefix server"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "serverless-http": "^3.2.0"
+  }
+}

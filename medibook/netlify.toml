@@ -1,0 +1,24 @@
+# Netlify config: one site serves the React app AND the Express API.
+#   /api/*  -> Netlify Function (netlify/functions/api.js wraps the Express app)
+#   /*      -> React single-page app (client/dist)
+
+[build]
+  command = "npm run build"
+  publish = "client/dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+# API requests go to the serverless function (must come before the SPA rule)
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/api/:splat"
+  status = 200
+  force = true
+
+# Every other path loads the React app so React Router deep links work on refresh
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
